@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{name}'s Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="avatar">
+                <img src="{avatar_src}" alt="User Avatar">
+            </div>
+            <h1>Welcome to {name}'s Portfolio!</h1>
+        </header>
+        <main>
+            <section class="card">
+                <h2>About Me</h2>
+                <p>Hello! My name is <strong>{name}</strong>.</p>
+                <!-- New section for the center -->
+                <p>I'm proudly representing <strong>{center}</strong> center.</p>
+            </section>
+            <section class="card">
+                <h2>My Ambitions</h2>
+                <p>One day, I want to be a <strong>{job}</strong>.</p>
+            </section>
+            <section class="card">
+                <h2>What I Do For Fun</h2>
+                <p>In my free time, I love <strong>{hobby}</strong>.</p>
+            </section>
+        </main>
+        <footer>
+            <div class="footer-buttons">
+                {download_button}
+                <a href="/" class="back-btn">Create Another Portfolio</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- New: JavaScript for download button feedback -->
+    <script>
+        // Find the download button on the page.
+        // We use a query selector to be specific.
+        const downloadButton = document.querySelector('.download-btn');
+
+        // If the button exists, add a click listener.
+        if (downloadButton) {
+            downloadButton.addEventListener('click', function() {
+                // After a very brief delay, give the user feedback.
+                // This delay ensures the download has time to start.
+                setTimeout(() => {
+                    downloadButton.textContent = 'Downloaded!';
+                    downloadButton.style.backgroundColor = '#228B22'; // A nice green color
+                    downloadButton.style.pointerEvents = 'none'; // Disables the button
+                }, 100);
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+/* style.css - For the main portfolio generator form */
+
+body {
+    background-color: #f5f5f5; /* Soft White */
+    font-family: sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px 0;
+}
+
+.card {
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    padding: 40px;
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+}
+
+h1 {
+    color: #0056D2; /* Circuit Blue */
+}
+
+p {
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    color: #555;
+    font-weight: bold;
+}
+
+input[type="text"], input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; /* Important for padding */
+}
+
+/* New Theme Selector Styles */
+.theme-selector {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+}
+.theme-selector input[type="radio"] {
+    display: none; /* Hide the actual radio button */
+}
+.theme-option {
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 2px solid #ddd;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.theme-selector input[type="radio"]:checked + .theme-option {
+    border-color: #0056D2;
+    background-color: #e6f0ff;
+    font-weight: bold;
+}
+.theme-option.default { color: #0056D2; }
+.theme-option.forest { color: #228B22; }
+.theme-option.mono { color: #333; }
+
+
+button {
+    background-color: #FF6B00; /* Innovation Orange */
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 100%;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #e05a00;
+}

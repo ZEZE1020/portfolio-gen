@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids Code Lab - Portfolio Generator</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="card">
+        <h1>Create Your Awesome Portfolio!</h1>
+        <p>Tell us a little about yourself, and we'll build you a website!</p>
+        
+        <form action="/generate" method="post" id="portfolio-form">
+            <!-- Basic Info -->
+            <div class="input-group">
+                <label for="studentName">Your Full Name:</label>
+                <input type="text" id="studentName" name="studentName" placeholder="e.g., Ada Lovelace" required>
+            </div>
+            <div class="input-group">
+                <label for="dreamJob">Your Dream Job:</label>
+                <input type="text" id="dreamJob" name="dreamJob" placeholder="e.g., Computer Scientist" required>
+            </div>
+            <div class="input-group">
+                <label for="hobby">Your Favorite Hobby:</label>
+                <input type="text" id="hobby" name="hobby" placeholder="e.g., Solving math puzzles" required>
+            </div>
+            <!-- New "Center" Field -->
+            <div class="input-group">
+                <label for="center">Your Center:</label>
+                <input type="text" id="center" name="center" placeholder="e.g., Oyugis" required>
+            </div>
+
+
+            <!-- Theme Selector -->
+            <div class="input-group">
+                <label>Choose a Color Theme:</label>
+                <div class="theme-selector">
+                    <label>
+                        <input type="radio" name="theme" value="default" checked>
+                        <span class="theme-option default">Blue & Orange</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="theme" value="forest">
+                        <span class="theme-option forest">Forest</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="theme" value="mono">
+                        <span class="theme-option mono">Monochrome</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Picture Uploader -->
+            <div class="input-group">
+                <label for="picture">Choose a Profile Picture:</label>
+                <input type="file" id="picture" name="picture" accept="image/*">
+                <img id="image-preview" src="#" alt="Your image preview" style="display:none; max-width: 100px; margin-top: 10px;"/>
+                <input type="hidden" name="imageBase64" id="imageBase64">
+            </div>
+
+            <button type="submit">Generate My Website!</button>
+        </form>
+    </div>
+
+    <!-- JavaScript for Image Preview -->
+    <script>
+        const imageInput = document.getElementById('picture');
+        const imagePreview = document.getElementById('image-preview');
+        const hiddenImageInput = document.getElementById('imageBase64');
+        const form = document.getElementById('portfolio-form');
+
+        imageInput.addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const base64String = e.target.result;
+                    imagePreview.src = base64String;
+                    imagePreview.style.display = 'block';
+                    hiddenImageInput.value = base64String;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        form.addEventListener('reset', () => {
+            imagePreview.style.display = 'none';
+            imagePreview.src = '#';
+            hiddenImageInput.value = '';
+        });
+    </script>
+</body>
+</html>
